@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#183c32">
+    <meta name="description" content="Rate Waukee High School lunches and see what students love most.">
+    <title>Lunchrank — Waukee High lunch reviews</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Lunchrank home">
+        <span class="brand-mark" aria-hidden="true">l<span>•</span></span>
+        <span>lunch<span class="brand-light">rank</span></span>
+      </a>
+      <div class="school-tag"><span class="school-dot"></span> WAUKEE HIGH SCHOOL</div>
+      <a class="header-link" href="https://www.schoolcafe.com/WCSDNutrition" target="_blank" rel="noreferrer">
+        Official menu <span aria-hidden="true">↗</span>
+      </a>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE STUDENT LUNCH LIST</div>
+          <h1>Lunch is better<br>with <span>good ratings.</span></h1>
+          <p>What’s worth lining up for? Rate today’s menu and find the dishes everyone’s talking about.</p>
+        </div>
+        <div class="intro-art" aria-hidden="true">
+          <div class="art-sun"></div>
+          <span class="art-spark art-spark-one">✳</span>
+          <span class="art-spark art-spark-two">✳</span>
+          <div class="art-plate"><span>🥪</span></div>
+          <span class="art-leaf art-leaf-one"></span>
+          <span class="art-leaf art-leaf-two"></span>
+          <div class="art-label">LUNCH<br>CLUB <span>↗</span></div>
+        </div>
+        <div class="intro-note"><span class="note-icon">✳</span> YOUR TAKE. YOUR TASTE. YOUR RANKINGS.</div>
+      </section>
+
+      <section class="today-section" aria-labelledby="today-heading">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker"><span class="live-dot"></span> ON THE MENU</div>
+            <h2 id="today-heading">Today at Waukee High</h2>
+            <p class="section-subtitle" id="today-date">Loading today’s menu…</p>
+          </div>
+          <a class="text-link" href="https://www.schoolcafe.com/WCSDNutrition" target="_blank" rel="noreferrer">
+            Full menu & nutrition <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="content-grid">
+          <div class="menu-column">
+            <div class="menu-meta">
+              <span class="menu-meta-label">TODAY’S PICKS</span>
+              <span class="item-count" id="item-count">— items</span>
+            </div>
+            <div class="menu-list" id="today-menu" aria-live="polite">
+              <div class="loading-card"><span class="spinner"></span> Pulling today’s menu…</div>
+            </div>
+            <p class="source-note" id="menu-status">
+              Menu supplied by Waukee Nutrition Services via SchoolCafe.
+            </p>
+          </div>
+
+          <aside class="rate-panel" aria-labelledby="rate-heading">
+            <div class="rate-panel-top">
+              <span class="rate-icon" aria-hidden="true">✳</span>
+              <span class="panel-step">YOUR REVIEW</span>
+            </div>
+            <h2 id="rate-heading">How was it?</h2>
+            <p class="rate-intro">Pick a lunch, then give it your honest rating.</p>
+
+            <label class="field-label" for="dish-search">FIND A DISH</label>
+            <div class="search-wrap">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="dish-search" type="search" autocomplete="off" placeholder="Search today’s menu or a dish…" aria-controls="search-results" aria-expanded="false">
+              <div class="search-results" id="search-results" role="listbox" hidden></div>
+            </div>
+            <div class="selected-dish" id="selected-dish">
+              <span class="selected-placeholder">Choose a dish from today’s menu or search for one.</span>
+            </div>
+
+            <fieldset class="rating-fieldset">
+              <legend class="field-label">YOUR RATING</legend>
+              <div class="star-picker" id="star-picker" role="radiogroup" aria-label="Choose a rating from half a star to 5 stars">
+                <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="0.5 stars" data-stars="0.5"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="1 star" data-stars="1"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="1.5 stars" data-stars="1.5"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="2 stars" data-stars="2"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="2.5 stars" data-stars="2.5"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="3 stars" data-stars="3"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="3.5 stars" data-stars="3.5"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="4 stars" data-stars="4"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="4.5 stars" data-stars="4.5"><span aria-hidden="true">★</span></button>
+                <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="5 stars" data-stars="5"><span aria-hidden="true">★</span></button>
+              </div>
+              <div class="rating-caption" id="rating-caption">Tap a star to rate</div>
+            </fieldset>
+
+            <label class="field-label suggestion-label" for="suggestion">SUGGESTION <span>OPTIONAL</span></label>
+            <textarea id="suggestion" maxlength="280" rows="3" placeholder="What would make it even better?"></textarea>
+            <div class="suggestion-foot"><span>Keep it kind — no personal info.</span><span id="char-count">0 / 280</span></div>
+
+            <button type="button" class="submit-button" id="submit-rating" disabled>
+              <span>Send my rating</span><span aria-hidden="true">→</span>
+            </button>
+            <p class="submit-status" id="submit-status" aria-live="polite"></p>
+            <div class="privacy-note"><span aria-hidden="true">◉</span> Anonymous · one rating per dish, per browser</div>
+          </aside>
+        </div>
+
+        <dialog class="rating-dialog" id="rating-dialog" aria-labelledby="dialog-dish">
+          <div class="dialog-header">
+            <span class="panel-step">YOUR REVIEW</span>
+            <button type="button" class="dialog-close" id="dialog-close" aria-label="Close rating dialog">×</button>
+          </div>
+          <h2 id="dialog-dish"></h2>
+          <p class="dialog-average" id="dialog-average"></p>
+          <button type="button" class="edit-review-button" id="dialog-edit-review" hidden>Edit your previous review</button>
+          <fieldset class="rating-fieldset">
+            <legend class="field-label">YOUR RATING</legend>
+            <div class="star-picker" id="dialog-star-picker" role="radiogroup" aria-label="Choose a rating from half a star to 5 stars">
+              <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="0.5 stars" data-stars="0.5"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="1 star" data-stars="1"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="1.5 stars" data-stars="1.5"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="2 stars" data-stars="2"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="2.5 stars" data-stars="2.5"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="3 stars" data-stars="3"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="3.5 stars" data-stars="3.5"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="4 stars" data-stars="4"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-left" role="radio" aria-checked="false" aria-label="4.5 stars" data-stars="4.5"><span aria-hidden="true">★</span></button>
+              <button type="button" class="star-choice star-half-right" role="radio" aria-checked="false" aria-label="5 stars" data-stars="5"><span aria-hidden="true">★</span></button>
+            </div>
+            <div class="rating-caption" id="dialog-rating-caption">Tap a star to rate</div>
+          </fieldset>
+          <label class="field-label suggestion-label" for="dialog-suggestion">SUGGESTION <span>OPTIONAL</span></label>
+          <textarea id="dialog-suggestion" maxlength="280" rows="3" placeholder="What would make it even better?"></textarea>
+          <div class="suggestion-foot"><span>Keep it kind — no personal info.</span><span id="dialog-char-count">0 / 280</span></div>
+          <button type="button" class="submit-button" id="dialog-submit" disabled>
+            <span>Send my rating</span><span aria-hidden="true">→</span>
+          </button>
+          <p class="submit-status" id="dialog-submit-status" aria-live="polite"></p>
+        </dialog>
+      </section>
+
+      <section class="rankings-section" aria-labelledby="rankings-heading">
+        <div class="section-heading ranking-heading">
+          <div>
+            <div class="section-kicker"><span class="ranking-spark">✳</span> THE WORD ON CAMPUS</div>
+            <h2 id="rankings-heading">Lunch rankings</h2>
+            <p class="section-subtitle">Main dishes and sides get their own leaderboards.</p>
+          </div>
+        </div>
+        <div class="leaderboard-grid">
+          <section class="leaderboard-panel" aria-labelledby="entree-rankings-heading">
+            <div class="leaderboard-panel-heading">
+              <div>
+                <div class="section-kicker"><span class="ranking-spark">✳</span> MAIN DISHES</div>
+                <h3 id="entree-rankings-heading">Entree rankings</h3>
+                <p>Entrees listed in available menus</p>
+              </div>
+              <div class="ranking-count" id="entree-ranking-count">0 ENTREES</div>
+            </div>
+            <div class="leaderboard" id="entree-leaderboard" aria-live="polite"></div>
+          </section>
+          <section class="leaderboard-panel" aria-labelledby="side-rankings-heading">
+            <div class="leaderboard-panel-heading">
+              <div>
+                <div class="section-kicker"><span class="ranking-spark">✳</span> THE EXTRAS</div>
+                <h3 id="side-rankings-heading">Side rankings</h3>
+                <p>Fruits, veggies, grains &amp; more</p>
+              </div>
+              <div class="ranking-count" id="side-ranking-count">0 SIDES</div>
+            </div>
+            <div class="leaderboard" id="side-leaderboard" aria-live="polite"></div>
+          </section>
+        </div>
+        <p class="ranking-footnote" id="ranking-footnote">SchoolCafe does not provide a complete high-school menu archive, so these lists may miss dishes served earlier in the year. Published upcoming entrees are marked; more items can be searched and rated.</p>
+        <details class="photo-credits">
+          <summary>Photo credits</summary>
+          <p>Hot dog: TheBusyBrain, “Hot Dogs on a Bun,” <a href="https://commons.wikimedia.org/wiki/File:Hot_Dogs_on_a_Bun.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by/2.0/" target="_blank" rel="noreferrer">CC BY 2.0</a>.</p>
+          <p>Cheeseburger: National Institutes of Health, public domain, <a href="https://commons.wikimedia.org/wiki/File:Cheeseburger.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>.</p>
+          <p>Wild Mike’s pizza: illustrative personal cheese-pizza photo by Famartin, <a href="https://commons.wikimedia.org/wiki/File:2022-02-07_08_50_53_A_DiGiorno_stuffed_cheese_four-cheese_personal_pizza_after_heating_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg" target="_blank" rel="noreferrer">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>. It is representative, not the Wild Mike’s product photo.</p>
+        </details>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="Lunchrank home">
+        <span class="brand-mark" aria-hidden="true">l<span>•</span></span>
+        <span>lunch<span class="brand-light">rank</span></span>
+      </a>
+      <p>Made for Waukee High. Powered by student opinions.</p>
+      <a href="https://www.waukeeschools.org/resources/menus/" target="_blank" rel="noreferrer">Waukee Nutrition Services ↗</a>
+    </footer>
+  </body>
+</html>
